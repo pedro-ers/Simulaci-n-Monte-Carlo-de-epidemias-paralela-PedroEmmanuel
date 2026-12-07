@@ -1,0 +1,34 @@
+
+# Visual Studio
+.vs/
+**/x64/
+**/Debug/
+**/Release/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos de compilación C++
+*.obj
+*.pdb
+*.ilk
+*.pch
+*.idb
+*.tlog/
+*.lastbuildstate
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos binarios de las cuadrículas SIR
+*.npy
