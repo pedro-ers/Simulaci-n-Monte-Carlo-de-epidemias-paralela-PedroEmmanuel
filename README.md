@@ -145,29 +145,84 @@ Para instalar las dependencias de Python:
 pip install numpy pandas matplotlib pillow jupyter
 ```
 
-## 8. Compilación y ejecución
+## 8. Instalación, configuración y ejecución
+
+### 8.1. Requisitos
+
+Para trabajar con el proyecto se recomienda utilizar **Visual Studio Code** como entorno de desarrollo integrado.
+
+Herramientas necesarias:
+
+- Visual Studio Code.
+- Extensión C/C++ de Microsoft.
+- Extensión Python de Microsoft.
+- Extensión Jupyter de Microsoft.
+- Visual Studio 2026 o sus Build Tools, con el compilador MSVC y MSBuild.
+- Python 3.13 o compatible.
+- Bibliotecas Python: NumPy, Matplotlib, Pillow e IPykernel.
+
+### 8.2. Abrir el proyecto
 
 1. Clonar el repositorio.
-2. Abrir `SimulacionEpidemias.slnx` con Visual Studio 2026.
-3. Seleccionar la configuración `Release` y la plataforma `x64`.
-4. Compilar la solución.
-5. Seleccionar el proyecto `SIR_Secuencial` o `SIR_Paralelo` como proyecto de inicio.
-6. Ejecutar la simulación.
+2. Abrir la carpeta raíz del proyecto en Visual Studio Code.
+3. Seleccionar el intérprete de Python correspondiente a la instalación local.
+4. Comprobar que el compilador MSVC está disponible desde Developer Command Prompt for Visual Studio.
 
-Para la versión paralela se puede indicar el número de hilos mediante los argumentos de ejecución: `1`, `2`, `4` u `8`. Si no se especifica, se utilizan cuatro hilos.
+### 8.3. Compilar los proyectos C++
 
-Los programas generan archivos CSV con las estadísticas diarias y archivos NPY con las cuadrículas de cada día dentro de una carpeta `resultados`.
+Abrir Developer Command Prompt for Visual Studio 2026 y situarse en la carpeta raíz del proyecto.
 
-Para regenerar la animación es necesario ejecutar ambas simulaciones y después ejecutar el notebook de análisis.
+Compilar la solución completa mediante:
+
+```cmd
+msbuild SimulacionEpidemias.slnx /p:Configuration=Release /p:Platform=x64
+```
+
+La solución contiene dos implementaciones:
+
+- `SIR_Secuencial`: versión secuencial del modelo epidemiológico.
+- `SIR_Paralelo`: versión paralela mediante OpenMP.
+
+### 8.4. Ejecutar las simulaciones
+
+Después de compilar, ejecutar el programa correspondiente desde Visual Studio Code o desde la terminal, utilizando los ejecutables generados.
+
+La versión paralela permite configurar la cantidad de hilos de ejecución mediante argumentos:
+
+- 1 hilo.
+- 2 hilos.
+- 4 hilos.
+- 8 hilos.
+
+Si no se especifica una cantidad, se utiliza la configuración predeterminada del programa.
+
+Las simulaciones generan archivos CSV con las estadísticas epidemiológicas y archivos NPY con las cuadrículas de evolución de la población.
+
+### 8.5. Análisis de resultados con Python
+
+Abrir el archivo:
+
+`Analisis_Python/Analisis_Rendimiento_SIR.ipynb`
+
+Visual Studio Code permite ejecutar el notebook mediante la extensión Jupyter.
+
+El análisis utiliza NumPy, Matplotlib y Pillow para procesar los resultados, generar gráficas de rendimiento y producir visualizaciones de la evolución epidemiológica.
+
+Antes de ejecutar el análisis, comprobar que los archivos CSV y NPY requeridos se encuentran en las rutas configuradas en el notebook.
+
+### 8.6. Resultados
+
+Los resultados generados se organizan en las carpetas correspondientes a cada implementación y en `Analisis_Python`, donde se almacenan las gráficas, animaciones y archivos de análisis.
 
 ## 9. Estructura del repositorio
 
 ```text
 Simulación Monte-Carlo/
-├── SIR_Secuencial/
-├── SIR_Paralelo/
 ├── Analisis_Python/
+├── SIR_Paralelo/
+├── SIR_Secuencial/
 ├── .gitignore
+├── README.md
 └── SimulacionEpidemias.slnx
 ```
 

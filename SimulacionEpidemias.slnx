@@ -3,6 +3,13 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Folder Name="/Analisis_Python/">
+    <File Path="Analisis_Python/Analisis_Rendimiento_SIR.ipynb" />
+  </Folder>
+  <Folder Name="/Documentacion/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="SIR_Paralelo/SIR_Paralelo.vcxproj" Id="f0d4d1d1-00b8-4ca3-937d-0d68b206c0c5" />
   <Project Path="SIR_Secuencial/SIR_Secuencial.vcxproj" Id="c28f00f1-30d4-4d82-b7b7-c3fe5ad7907f" />
 </Solution>
